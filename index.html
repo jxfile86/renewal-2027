@@ -120,7 +120,7 @@ const AREAS=[
 ];
 const PER={h1:'1~6월',h2:'7~12월'};
 // 구글 시트 웹 앱 주소 (Apps Script 배포 후 붙여 넣기)
-const ENDPOINT='';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbw2QcTdAxBZlD2zTgguXvBZUe9X0EVc9lu_KuOGd_8p_2MPPqXbNVPvpnqLLPRysF0/exec';
 const KEY='rnc-2027-goals';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=S||{};S.uid=S.uid||(Date.now().toString(36)+Math.random().toString(36).slice(2,8));S.h1=S.h1||{};S.h2=S.h2||{};S.cur=S.cur||'h1';
