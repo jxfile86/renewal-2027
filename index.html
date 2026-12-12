@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 내게 주신 분량대로 · 목표 설정하기</title>
+<meta name="description" content="리뉴얼새힘교회 2027 나의 경건 목표. 씨앗, 새싹, 열매 중 내 분량을 골라 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 내게 주신 분량대로 · 목표 설정하기">
+<meta property="og:description" content="리뉴얼새힘교회 성도 2027 경건 목표. 씨앗, 새싹, 열매 중 내 분량을 골라 보세요.">
+<meta property="og:image" content="https://jxfile86.github.io/renewal-2027/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jxfile86.github.io/renewal-2027/">
+<meta name="theme-color" content="#1f6b45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#0f1a14);--card:light-dark(#fff,#16241c);--ink:light-dark(#1b2a22,#e8efe9);--mute:light-dark(#5d6d63,#9fb2a6);--line:light-dark(#dfe5df,#2a3c31);--g:#1f6b45;--g2:light-dark(#e3f1e8,#1d3a2a);--acc:#e0892b;--acc2:light-dark(#fdf0e1,#3a2a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff;padding:36px 16px 28px}
+.w{max-width:860px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font:700 clamp(32px,6vw,48px)/1.1 "Gowun Batang",serif;margin:0 0 10px}
+header p{margin:0;opacity:.92;max-width:640px}
+.verse{font-size:14px;opacity:.85;margin-top:12px}
+.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:24px auto}
+label.f{display:block;font-weight:600;font-size:14px;color:var(--mute)}
+input[type=text],input[type=number],textarea{width:100%;font:16px "Noto Sans KR",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-top:4px}
+input[type=number]{width:5.5em;margin:0 4px;padding:6px 8px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.tabs{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.tabs button{flex:1;min-height:48px;border:2px solid var(--g);background:var(--card);color:var(--ink);border-radius:12px;font:800 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--g);color:#fff}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.area{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.area h3{margin:0 0 10px;font-size:19px}
+.area h3 small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lv button{min-height:52px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:600 15px "Noto Sans KR",sans-serif;cursor:pointer;padding:6px}
+.lv button span{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.lv button[aria-pressed=true]{border-color:var(--g);background:var(--g2)}
+.lv button.etc[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+.det{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--g2)}
+.det.etcb{background:var(--acc2)}
+.det p{margin:0 0 6px}
+.opt{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0;cursor:pointer}
+.opt input[type=checkbox],.opt input[type=radio]{width:22px;height:22px;accent-color:var(--g);margin-right:6px}
+.books{font-size:13px;color:var(--mute);width:100%;padding-left:32px}
+.grp{font-weight:600;margin-top:10px}
+.prev{font-size:13px;color:var(--acc);margin:-4px 0 10px}
+.custom h3{margin:0 0 4px}
+.review{margin-top:18px}
+.review label.f{margin-top:12px}
+.sum{background:var(--g);color:#fff;border-radius:16px;padding:20px;margin:26px 0 40px}
+.sum h2{margin:0 0 8px;font:700 26px "Gowun Batang",serif}
+.sum pre{white-space:pre-wrap;font:15px/1.7 "Noto Sans KR",sans-serif;background:rgba(0,0,0,.18);padding:14px;border-radius:10px;margin:10px 0}
+.sum button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--acc);color:#1b1206;font:800 16px "Noto Sans KR",sans-serif;cursor:pointer;margin-right:8px}
+.sum .ok{font-size:15px;font-weight:600;margin:10px 0 0}.sum .sec{background:transparent;color:#fff;border:2px solid #fff}.sum button:disabled{opacity:.6}
+.pray{font-size:14px;opacity:.9;margin-top:14px}
+@media(max-width:520px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>2027 내게 주신 분량대로</h1>
+<p>남과 비교하지 않고, 지금 내게 맞는 분량을 골라 보세요. 씨앗·새싹·열매는 등급이 아니라 나의 분량입니다. 영역마다 하나를 고르거나, 맞는 것이 없으면 <b>기타</b>를 눌러 직접 적으세요.</p>
+<p class="verse">"우리 각 사람에게 그리스도의 선물의 분량대로 은혜를 주셨나니" 에베소서 4:7</p>
+</div></header>
+
+<main class="w">
+<div class="me">
+<div><label class="f" for="nm">이름</label><input type="text" id="nm" data-k="name" autocomplete="name"></div>
+<div><label class="f" for="pt">기도 동역자</label><input type="text" id="pt" data-k="partner"></div>
+</div>
+
+<div class="tabs" role="group" aria-label="기간 선택">
+<button id="t1" data-h="h1">상반기 (1~6월)</button>
+<button id="t2" data-h="h2">하반기 (7~12월)</button>
+</div>
+<p class="hint" id="hint"></p>
+<div id="areas"></div>
+
+<div class="area custom">
+<h3>나만의 목표 (기타)</h3>
+<p class="hint">위 목록에 없는 목표를 자유롭게 적어 주세요. 예: 매주 한 사람에게 안부 전화하기</p>
+<div id="cust"></div>
+</div>
+
+<div class="area review" id="rev">
+<h3>7월 첫 주 점검</h3>
+<p class="hint">점검은 성적표가 아니라 감사의 시간입니다. 기도 동역자와 함께 나눠 보세요.</p>
+<label class="f" for="q1">상반기에 무엇이 지켜졌나요? 그 안에서 만난 은혜는?</label><textarea id="q1" data-k="q1"></textarea>
+<label class="f" for="q2">무엇이 어려웠나요? 어떤 도움이 필요한가요?</label><textarea id="q2" data-k="q2"></textarea>
+<label class="f" for="q3">하반기 나의 분량은? (유지하기, 한 단계 올리기, 새 영역 더하기)</label><textarea id="q3" data-k="q3"></textarea>
+</div>
+
+<section class="sum">
+<h2>나의 2027 목표</h2>
+<pre id="out"></pre>
+<button id="sb">제출하기</button><button id="cp" class="sec">목표 복사하기</button>
+<p class="ok" id="ok" aria-live="polite"></p>
+<p class="pray">은혜의 하나님, 주신 분량대로 기쁘게 걸어가게 하시고, 쓰러지는 날에는 다시 일으켜 주소서. 예수님의 이름으로 기도합니다. 아멘.</p>
+</section>
+</main>
+
+<script>
+{
+const OT=[['모세오경','창, 출, 레, 민, 신'],['역사서','수, 삿, 룻, 삼상, 삼하, 왕상, 왕하, 대상, 대하, 스, 느, 에'],['시가서','욥, 시, 잠, 전, 아'],['대선지서','사, 렘, 애, 겔, 단'],['소선지서 12권','호, 욜, 암, 옵, 욘, 미, 나, 합, 습, 학, 슥, 말']];
+const NT=[['4복음서','마, 막, 눅, 요'],['바울서신 13권','롬, 고전, 고후, 갈, 엡, 빌, 골, 살전, 살후, 딤전, 딤후, 딛, 몬'],['일반서신과 요한계시록','히, 약, 벧전, 벧후, 요일, 요이, 요삼, 유, 계']];
+const LV=[['seed','씨앗','처음 시작'],['sprout','새싹','꾸준히 키우기'],['fruit','열매','나누며 자라기'],['etc','기타','직접 쓰기']];
+const AREAS=[
+ {id:'bible',name:'성경읽기'},
+ {id:'qt',name:'큐티와 기도',t:{seed:'주 1회 이상 큐티, 매일 기도 1분 이상',sprout:'주 3회 이상 큐티, 매일 기도 5분 이상',fruit:'주 5회 이상 큐티, 매일 기도 10분 이상'}},
+ {id:'thx',name:'감사와 표현',t:{seed:'하루 감사노트 1개, 1사람 이상에게 감사 말하기',sprout:'하루 감사노트 2개, 2사람 이상에게 감사 말하기',fruit:'하루 감사노트 3개 이상, 3사람 이상에게 감사 말하기'}},
+ {id:'ws',name:'예배와 설교 기록',t:{seed:'26주 중 20주 예배 참석, 주보 설교노트 10번 이상 기록',sprout:'26주 중 23주 예배 참석, 주보 설교노트 15번 이상 기록',fruit:'26주 중 25주 예배 참석, 주보 설교노트 20번 이상 기록'}},
+ {id:'sv',name:'적용과 봉사',t:{seed:'주일 예배 11시 정각 도착, {P} 전도대상자 1명 품고 기도',sprout:'주일 예배 10시 45분 도착, {P} 전도대상자 2명 품고 기도',fruit:'주일 예배 10시 35분 도착, {P} 전도대상자 3명 품고 기도'}}
+];
+const PER={h1:'1~6월',h2:'7~12월'};
+// 구글 시트 웹 앱 주소 (Apps Script 배포 후 붙여 넣기)
+const ENDPOINT='';
+const KEY='rnc-2027-goals';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=S||{};S.uid=S.uid||(Date.now().toString(36)+Math.random().toString(36).slice(2,8));S.h1=S.h1||{};S.h2=S.h2||{};S.cur=S.cur||'h1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A=(h,id)=>(S[h][id]=S[h][id]||{o:{}});
+const num=(h,id,k,ph)=>`<input type="number" min="0" inputmode="numeric" aria-label="${ph}" data-a="${id}" data-o="${k}" value="${esc(A(h,id).o[k])}">`;
+const chk=(h,id,k,label,extra='')=>`<label class="opt"><input type="checkbox" data-a="${id}" data-o="${k}" ${A(h,id).o[k]?'checked':''}>${label}${extra}</label>`;
+const rad=(h,id,g,v,label,books)=>`<label class="opt"><input type="radio" name="${id}-${g}" data-a="${id}" data-o="${g}" value="${esc(v)}" ${A(h,id).o[g]===v?'checked':''}>${label}<span class="books">${books}</span></label>`;
+
+function detail(h,a,lv){
+ const P=PER[h];
+ if(lv==='etc')return `<div class="det etcb"><label class="f" for="e-${a.id}">내 분량대로 직접 적어 주세요</label><input type="text" id="e-${a.id}" data-a="${a.id}" data-o="etc" value="${esc(A(h,a.id).o.etc)}" placeholder="예: 출근길에 성경 듣기 주 3회"></div>`;
+ if(a.id!=='bible')return `<div class="det"><p>${a.t[lv].replace('{P}',P)}</p></div>`;
+ if(lv==='seed')return `<div class="det"><p>하나 이상 고르세요.</p>
+  ${chk(h,'bible','prov','매달 잠언서를 날짜에 맞춰 읽기')}
+  ${chk(h,'bible','john','요한복음 읽기',num(h,'bible','johnN','횟수')+'회')}
+  ${chk(h,'bible','own','원하는 성경 읽기',`<input type="text" style="width:9em;margin:0 4px" aria-label="성경 이름" data-a="bible" data-o="ownB" value="${esc(A(h,'bible').o.ownB)}" placeholder="성경 이름">`+num(h,'bible','ownN','횟수')+'회')}</div>`;
+ if(lv==='sprout')return `<div class="det"><p>${P}까지 구약과 신약에서 하나씩 고르세요.</p>
+  <div class="grp">구약</div>${OT.map(([n,b])=>rad(h,'bible','ot',n,n,b)).join('')}
+  <div class="grp">신약</div>${NT.map(([n,b])=>rad(h,'bible','nt',n,n,b)).join('')}</div>`;
+ return `<div class="det"><p>${P} 동안 몇 번 읽을지 적어 주세요.</p>
+  <label class="opt">구약 ${num(h,'bible','otN','구약 횟수')}회</label>
+  <label class="opt">신약 ${num(h,'bible','ntN','신약 횟수')}회</label>
+  <label class="opt">성경 통독 ${num(h,'bible','allN','통독 횟수')}회</label></div>`;
+}
+
+function render(){
+ const h=S.cur;
+ for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.dataset.h===h);
+ document.getElementById('hint').textContent=h==='h1'?'상반기에는 1~3개 영역만 골라 습관을 세우는 데 집중해 보세요.':'7월 첫 주 점검 후, 영역마다 유지하기, 한 단계 올리기, 새 영역 더하기 중에서 다시 골라 보세요.';
+ document.getElementById('areas').innerHTML=AREAS.map(a=>{
+  const st=A(h,a.id),pv=h==='h2'&&S.h1[a.id]?.lv;
+  return `<div class="area"><h3>${a.name}</h3>${pv?`<p class="prev">상반기: ${LV.find(l=>l[0]===pv)[1]}</p>`:''}
+  <div class="lv" role="group" aria-label="${a.name} 분량">${LV.map(([k,n,s])=>`<button class="${k==='etc'?'etc':''}" data-a="${a.id}" data-lv="${k}" aria-pressed="${st.lv===k}">${n}<span>${s}</span></button>`).join('')}</div>
+  ${st.lv?detail(h,a,st.lv):''}</div>`}).join('');
+ const c=S[h].custom=S[h].custom||['','',''];
+ document.getElementById('cust').innerHTML=c.map((v,i)=>`<input type="text" aria-label="기타 목표 ${i+1}" data-c="${i}" value="${esc(v)}" placeholder="기타 목표 ${i+1}">`).join('');
+ document.getElementById('rev').hidden=h!=='h2';
+ for(const el of document.querySelectorAll('[data-k]'))el.value=S[el.dataset.k]||'';
+ summary();
+}
+
+function line(h,a){
+ const st=S[h][a.id];if(!st||!st.lv)return null;const o=st.o,P=PER[h];
+ if(st.lv==='etc')return o.etc?`${a.name} (기타): ${o.etc}`:null;
+ const L=LV.find(l=>l[0]===st.lv)[1];
+ if(a.id!=='bible')return `${a.name} (${L}): ${a.t[st.lv].replace('{P}',P)}`;
+ let d=[];
+ if(st.lv==='seed'){if(o.prov)d.push('잠언 날짜별 읽기');if(o.john)d.push(`요한복음 ${o.johnN||'_'}회`);if(o.own)d.push(`${o.ownB||'원하는 성경'} ${o.ownN||'_'}회`)}
+ if(st.lv==='sprout'){if(o.ot)d.push('구약 '+o.ot);if(o.nt)d.push('신약 '+o.nt)}
+ if(st.lv==='fruit'){d.push(`구약 ${o.otN||'_'}회, 신약 ${o.ntN||'_'}회, 통독 ${o.allN||'_'}회`)}
+ return `${a.name} (${L}): ${d.join(', ')||'항목을 골라 주세요'}`;
+}
+function summary(){
+ let t=`이름: ${S.name||''}\n기도 동역자: ${S.partner||''}\n`;
+ for(const h of ['h1','h2']){
+  t+=`\n[${h==='h1'?'상반기':'하반기'} ${PER[h]}]\n`;
+  const ls=AREAS.map(a=>line(h,a)).filter(Boolean).concat((S[h].custom||[]).filter(x=>x&&x.trim()).map(x=>'기타: '+x));
+  t+=ls.length?ls.map(x=>'• '+x).join('\n')+'\n':'아직 고른 목표가 없습니다\n';
+ }
+ if(S.q1||S.q2||S.q3)t+=`\n[7월 점검]\n지켜진 것: ${S.q1||''}\n어려웠던 것: ${S.q2||''}\n하반기 분량: ${S.q3||''}\n`;
+ document.getElementById('out').textContent=t;
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.h){S.cur=t.dataset.h;save();render();return}
+ if(t.dataset.lv){const st=A(S.cur,t.dataset.a);st.lv=st.lv===t.dataset.lv?null:t.dataset.lv;save();render();
+  const b=document.querySelector(`button[data-a="${t.dataset.a}"][data-lv="${t.dataset.lv}"]`);b&&b.focus({preventScroll:true});return}
+ if(t.id==='sb'){const ok=document.getElementById('ok');
+  if(!(S.name||'').trim()){ok.textContent='이름을 먼저 적어 주세요.';document.getElementById('nm').focus();return}
+  if(!ENDPOINT){ok.textContent='아직 제출 주소가 연결되지 않았습니다. 교회에 알려 주세요.';return}
+  const half=h=>AREAS.map(a=>line(h,a)).filter(Boolean).concat((S[h].custom||[]).filter(x=>x&&x.trim()).map(x=>'기타: '+x)).join('\n');
+  const body={id:S.uid,name:S.name,partner:S.partner||'',h1:half('h1'),h2:half('h2'),q1:S.q1||'',q2:S.q2||'',q3:S.q3||''};
+  t.disabled=true;ok.textContent='제출하는 중입니다...';
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+  .then(()=>{S.sent=new Date().toLocaleString('ko-KR');save();ok.textContent='제출되었습니다. 감사합니다! 고른 목표는 이 폰에도 저장되어 있어 언제든 다시 열어 볼 수 있습니다.'})
+  .catch(()=>{ok.textContent='제출이 되지 않았습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'})
+  .finally(()=>{t.disabled=false});return}
+ if(t.id==='cp'){const ok=document.getElementById('ok');navigator.clipboard.writeText(document.getElementById('out').textContent).then(()=>ok.textContent='복사했습니다. 문자나 카톡에 붙여 넣어 보내 주세요.',()=>ok.textContent='복사가 안 되면 위 글을 길게 눌러 복사해 주세요.')}
+});
+document.addEventListener('input',e=>{
+ const el=e.target,h=S.cur;
+ if(el.dataset.k)S[el.dataset.k]=el.value;
+ else if(el.dataset.c!==undefined)S[h].custom[+el.dataset.c]=el.value;
+ else if(el.dataset.a){const o=A(h,el.dataset.a).o;o[el.dataset.o]=el.type==='checkbox'?el.checked:el.value}
+ else return;
+ save();summary();
+});
+render();
+const ok=document.getElementById('ok');
+if(S.sent)ok.textContent='마지막 제출: '+S.sent+'. 바꾸고 다시 제출하면 새 내용으로 바뀝니다.';
+}
+</script>
+</body>
+</html>
