@@ -72,7 +72,7 @@ h2{font:700 22px "Gowun Batang",serif;margin:26px 0 10px}
 <div class="mnav"><button id="mp" aria-label="이전 달">‹</button><b id="mt"></b><button id="mn" aria-label="다음 달">›</button></div>
 <div class="cal" id="cal"></div>
 <p class="mute">색이 진할수록 그날 더 많이 지켰다는 뜻입니다. 날짜를 누르면 그날로 갑니다.</p>
-<div class="box sw"><label for="share">체크 기록을 교회(목사님)와 나누기</label><input type="checkbox" id="share"></div>
+<p class="mute">체크 기록은 교회와 함께 나누며, 성도님을 위해 기도하는 데 사용합니다.</p>
 <div class="box"><p class="mute" style="margin-top:0">홈 화면에 추가하면 앱처럼 열립니다. 아이폰은 사파리 공유 버튼 → '홈 화면에 추가', 안드로이드는 크롬 메뉴 ⋮ → '홈 화면에 추가'를 누르세요.</p><a class="btn" href="./">내 목표 보기 · 고치기</a></div>
 <p class="verse">"경건에 이르도록 네 자신을 연단하라" 디모데전서 4:7<br>넘어지는 날이 있어도 괜찮습니다. 오늘 다시 시작하면 됩니다.</p>
 </main>
@@ -139,17 +139,15 @@ function render(){
  let h=[...WD].map(w=>`<div class="hd">${w}</div>`).join('')+'<div></div>'.repeat(first.getDay());
  for(let i=1;i<=days;i++){const d=mon+'-'+pad(i),r=ratio(d);h+=`<button data-d="${d}" data-r="${r===0?0:r<.5?1:r<1?2:3}" class="${d===cur?'sel':''}" ${d>today?'disabled':''} aria-label="${m}월 ${i}일 ${Math.round(r*100)}%">${i}</button>`}
  $('cal').innerHTML=h;
- $('share').checked=L.share!==false;
 }
 let tm;
 function send(d){
- if(L.share===false||!ENDPOINT||!G.uid)return;
+ if(!ENDPOINT||!G.uid)return;
  clearTimeout(tm);tm=setTimeout(()=>{const it=items(d),x=done(d);
-  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'check',id:G.uid,name:G.name||'',date:d,done:it.filter(i=>x[i.k]).map(i=>i.t).join(', '),n:it.filter(i=>x[i.k]).length,total:it.length})}).catch(()=>{})},2000);
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'check',id:G.uid,name:G.name||'',team:G.team||'',date:d,done:it.filter(i=>x[i.k]).map(i=>i.t).join(', '),n:it.filter(i=>x[i.k]).length,total:it.length})}).catch(()=>{})},2000);
 }
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.id==='share'){L.share=t.checked;put(LK,L);return}
  if(t.dataset.k){(L.days[cur]=L.days[cur]||{})[t.dataset.k]=t.checked;put(LK,L);render();send(cur)}
 });
 document.addEventListener('click',e=>{

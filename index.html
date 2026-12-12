@@ -75,7 +75,9 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acc);out
 <main class="w">
 <div class="me">
 <div><label class="f" for="nm">이름</label><input type="text" id="nm" data-k="name" autocomplete="name"></div>
-<div><label class="f" for="pt">기도 동역자</label><input type="text" id="pt" data-k="partner"></div>
+<div><label class="f" for="tm">팀 이름</label><input type="text" id="tm" data-k="team"></div>
+<div><label class="f" for="pt">중보기도자 이름</label><input type="text" id="pt" data-k="partner"></div>
+<div><label class="f" for="ph">중보기도자 전화번호</label><input type="tel" id="ph" data-k="phone" inputmode="tel" autocomplete="off" placeholder="예: 213-555-0123"></div>
 </div>
 
 <div class="tabs" role="group" aria-label="기간 선택">
@@ -93,7 +95,7 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acc);out
 
 <div class="area review" id="rev">
 <h3>7월 첫 주 점검</h3>
-<p class="hint">점검은 성적표가 아니라 감사의 시간입니다. 기도 동역자와 함께 나눠 보세요.</p>
+<p class="hint">점검은 성적표가 아니라 감사의 시간입니다. 중보기도자와 함께 나눠 보세요.</p>
 <label class="f" for="q1">상반기에 무엇이 지켜졌나요? 그 안에서 만난 은혜는?</label><textarea id="q1" data-k="q1"></textarea>
 <label class="f" for="q2">무엇이 어려웠나요? 어떤 도움이 필요한가요?</label><textarea id="q2" data-k="q2"></textarea>
 <label class="f" for="q3">하반기 나의 분량은? (유지하기, 한 단계 올리기, 새 영역 더하기)</label><textarea id="q3" data-k="q3"></textarea>
@@ -179,7 +181,7 @@ function line(h,a){
  return `${a.name} (${L}): ${d.join(', ')||'항목을 골라 주세요'}`;
 }
 function summary(){
- let t=`이름: ${S.name||''}\n기도 동역자: ${S.partner||''}\n`;
+ let t=`이름: ${S.name||''}\n팀: ${S.team||''}\n중보기도자: ${S.partner||''} ${S.phone||''}\n`;
  for(const h of ['h1','h2']){
   t+=`\n[${h==='h1'?'상반기':'하반기'} ${PER[h]}]\n`;
   const ls=AREAS.map(a=>line(h,a)).filter(Boolean).concat((S[h].custom||[]).filter(x=>x&&x.trim()).map(x=>'기타: '+x));
@@ -198,7 +200,7 @@ document.addEventListener('click',e=>{
   if(!(S.name||'').trim()){ok.textContent='이름을 먼저 적어 주세요.';document.getElementById('nm').focus();return}
   if(!ENDPOINT){ok.textContent='아직 제출 주소가 연결되지 않았습니다. 교회에 알려 주세요.';return}
   const half=h=>AREAS.map(a=>line(h,a)).filter(Boolean).concat((S[h].custom||[]).filter(x=>x&&x.trim()).map(x=>'기타: '+x)).join('\n');
-  const body={id:S.uid,name:S.name,partner:S.partner||'',h1:half('h1'),h2:half('h2'),q1:S.q1||'',q2:S.q2||'',q3:S.q3||''};
+  const body={id:S.uid,name:S.name,team:S.team||'',partner:S.partner||'',phone:S.phone||'',h1:half('h1'),h2:half('h2'),q1:S.q1||'',q2:S.q2||'',q3:S.q3||''};
   t.disabled=true;ok.textContent='제출하는 중입니다...';
   fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
   .then(()=>{S.sent=new Date().toLocaleString('ko-KR');save();ok.textContent='제출되었습니다. 감사합니다! 고른 목표는 이 폰에도 저장되어 있어 언제든 다시 열어 볼 수 있습니다.'})
