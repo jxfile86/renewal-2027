@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오늘의 분량 · 2027 매일 체크</title>
+<meta name="description" content="리뉴얼새힘교회 2027 내게 주신 분량대로. 내가 고른 경건 목표를 매일 체크합니다.">
+<meta property="og:title" content="2027 내게 주신 분량대로 · 매일 체크">
+<meta property="og:description" content="내가 고른 경건 목표를 매일 체크해 보세요.">
+<meta property="og:image" content="https://jxfile86.github.io/renewal-2027/og.png">
+<meta name="theme-color" content="#1f6b45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="분량대로">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#0f1a14);--card:light-dark(#fff,#16241c);--ink:light-dark(#1b2a22,#e8efe9);--mute:light-dark(#5d6d63,#9fb2a6);--line:light-dark(#dfe5df,#2a3c31);--g:#1f6b45;--g2:light-dark(#e3f1e8,#1d3a2a);--acc:#e0892b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--g);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 22px}
+.w{max-width:640px;margin:0 auto}
+main.w{padding:0 16px}
+h1{font:700 30px/1.15 "Gowun Batang",serif;margin:0}
+.who{opacity:.85;font-size:14px;margin:0 0 6px}
+.day{display:flex;align-items:center;gap:8px;margin-top:14px}
+.day button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.day button:disabled{opacity:.3}
+.day b{flex:1;text-align:center;font-size:18px}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .3s}
+.stat{display:flex;justify-content:space-between;font-size:14px;margin-top:6px;opacity:.9}
+ul{list-style:none;padding:0;margin:18px 0}
+li label{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;min-height:64px}
+li input{appearance:none;flex:none;width:30px;height:30px;border:2.5px solid var(--g);border-radius:8px;margin:0;display:grid;place-content:center;cursor:pointer}
+li input:checked{background:var(--g)}
+li input:checked::after{content:"";width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+li input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+li label:has(input:checked){border-color:var(--g);background:var(--g2)}
+li span{display:block;font-weight:600}
+li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+li em{font-style:normal;color:var(--acc);font-weight:600;font-size:13px}
+h2{font:700 22px "Gowun Batang",serif;margin:26px 0 10px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:13px}
+.cal .hd{color:var(--mute);padding:2px 0}
+.cal button{aspect-ratio:1;border:0;border-radius:8px;background:var(--line);color:var(--ink);font:600 13px "Noto Sans KR",sans-serif;cursor:pointer;padding:0}
+.cal button[data-r="1"]{background:#bfe3cb;color:#1b2a22}.cal button[data-r="2"]{background:#6fbf8a;color:#10231a}.cal button[data-r="3"]{background:var(--g);color:#fff}
+.cal button.sel{outline:3px solid var(--acc)}
+.cal button:disabled{opacity:.35;cursor:default}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mnav button{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sw input{width:48px;height:28px;accent-color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--g);color:#fff;text-decoration:none;font-weight:800}
+.mute{color:var(--mute);font-size:14px}
+.empty{text-align:center;padding:40px 10px}
+.verse{text-align:center;color:var(--mute);font-size:14px;margin:28px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<p class="who" id="who"></p>
+<h1>오늘의 분량</h1>
+<div class="day"><button id="prev" aria-label="전날">‹</button><b id="dt"></b><button id="next" aria-label="다음날">›</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="stat"><span id="cnt"></span><span id="streak"></span></div>
+</div></header>
+<main class="w">
+<ul id="list"></ul>
+<h2>이번 달</h2>
+<div class="mnav"><button id="mp" aria-label="이전 달">‹</button><b id="mt"></b><button id="mn" aria-label="다음 달">›</button></div>
+<div class="cal" id="cal"></div>
+<p class="mute">색이 진할수록 그날 더 많이 지켰다는 뜻입니다. 날짜를 누르면 그날로 갑니다.</p>
+<div class="box sw"><label for="share">체크 기록을 교회(목사님)와 나누기</label><input type="checkbox" id="share"></div>
+<div class="box"><p class="mute" style="margin-top:0">홈 화면에 추가하면 앱처럼 열립니다. 아이폰은 사파리 공유 버튼 → '홈 화면에 추가', 안드로이드는 크롬 메뉴 ⋮ → '홈 화면에 추가'를 누르세요.</p><a class="btn" href="./">내 목표 보기 · 고치기</a></div>
+<p class="verse">"경건에 이르도록 네 자신을 연단하라" 디모데전서 4:7<br>넘어지는 날이 있어도 괜찮습니다. 오늘 다시 시작하면 됩니다.</p>
+</main>
+<script>
+{
+const ENDPOINT='https://script.google.com/macros/s/AKfycbw2QcTdAxBZlD2zTgguXvBZUe9X0EVc9lu_KuOGd_8p_2MPPqXbNVPvpnqLLPRysF0/exec';
+const GK='rnc-2027-goals',LK='rnc-2027-log';
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const G=get(GK)||{};const L=get(LK)||{days:{},share:true};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=ymd(new Date());
+const WD='일월화수목금토';
+const N={seed:0,sprout:1,fruit:2};
+
+function half(d){
+ const h=parse(d).getMonth()>=6?'h2':'h1';
+ const has=x=>x&&(Object.keys(x).some(k=>x[k]&&x[k].lv)||(x.custom||[]).some(c=>c&&c.trim()));
+ return has(G[h])?G[h]:has(G.h1)?G.h1:G.h2||{};
+}
+function items(d){
+ const H=half(d),sun=parse(d).getDay()===0,out=[];
+ const lv=id=>H[id]&&H[id].lv,o=id=>(H[id]&&H[id].o)||{};
+ const etc=(id,name)=>{if(lv(id)==='etc'&&o(id).etc)out.push({k:id+'-etc',t:o(id).etc,s:name})};
+ if(lv('bible')&&lv('bible')!=='etc'){const b=o('bible');let s=[];
+  if(lv('bible')==='seed'){if(b.prov)s.push('잠언 '+parse(d).getDate()+'장');if(b.john)s.push('요한복음');if(b.own)s.push(b.ownB||'원하는 성경')}
+  if(lv('bible')==='sprout'){if(b.ot)s.push('구약 '+b.ot);if(b.nt)s.push('신약 '+b.nt)}
+  if(lv('bible')==='fruit')s.push('구약·신약 통독');
+  out.push({k:'bible',t:'성경 읽기',s:s.join(', ')})}
+ etc('bible','성경읽기');
+ if(lv('qt')in N){const i=N[lv('qt')];out.push({k:'qt-q',t:'큐티',s:'일주일에 '+[1,3,5][i]+'번 이상',wk:[1,3,5][i]});out.push({k:'qt-p',t:'기도 '+[1,5,10][i]+'분 이상'})}
+ etc('qt','큐티와 기도');
+ if(lv('thx')in N){const n=N[lv('thx')]+1;out.push({k:'thx-n',t:'감사노트 '+n+'개'+(n===3?' 이상':'')});out.push({k:'thx-s',t:n+'사람에게 감사 표현하기'})}
+ etc('thx','감사와 표현');
+ if(lv('ws')in N&&sun){out.push({k:'ws-a',t:'주일 예배 드리기'});out.push({k:'ws-n',t:'주보 설교노트 기록'})}
+ etc('ws','예배와 설교 기록');
+ if(lv('sv')in N){const i=N[lv('sv')];if(sun)out.push({k:'sv-t',t:['11시 정각','10시 45분','10시 35분'][i]+'까지 교회 도착'});out.push({k:'sv-p',t:'전도대상자 '+(i+1)+'명 위해 기도'})}
+ etc('sv','적용과 봉사');
+ (H.custom||[]).forEach((c,i)=>{if(c&&c.trim())out.push({k:'c'+i,t:c,s:'나만의 목표'})});
+ return out;
+}
+const done=d=>L.days[d]||{};
+const ratio=d=>{const it=items(d);if(!it.length)return 0;const x=done(d);return it.filter(i=>x[i.k]).length/it.length};
+function weekCount(d,k){const t=parse(d),s=new Date(t);s.setDate(t.getDate()-t.getDay());let c=0;for(let i=0;i<7;i++){const x=new Date(s);x.setDate(s.getDate()+i);if(done(ymd(x))[k])c++}return c}
+function streak(){let c=0,x=new Date();if(!Object.values(done(today)).some(Boolean))x.setDate(x.getDate()-1);while(Object.values(done(ymd(x))).some(Boolean)){c++;x.setDate(x.getDate()-1)}return c}
+
+let cur=today,mon=today.slice(0,7);
+function render(){
+ if(!G.h1&&!G.h2){document.querySelector('main').innerHTML='<div class="empty"><p>아직 고른 목표가 없습니다.</p><a class="btn" href="./">목표 정하러 가기</a></div>';$('dt').textContent='';return}
+ $('who').textContent=(G.name||'')+(G.name?' 성도님':'');
+ const D=parse(cur);$('dt').textContent=(D.getMonth()+1)+'월 '+D.getDate()+'일 ('+WD[D.getDay()]+')'+(cur===today?' 오늘':'');
+ $('next').disabled=cur>=today;
+ const it=items(cur),x=done(cur),n=it.filter(i=>x[i.k]).length;
+ $('bar').style.width=(it.length?n/it.length*100:0)+'%';
+ $('cnt').textContent=it.length?n+' / '+it.length+' 지킴':'오늘은 체크할 항목이 없습니다';
+ const s=streak();$('streak').textContent=s?s+'일째 이어가는 중':'';
+ $('list').innerHTML=it.map(i=>`<li><label><input type="checkbox" data-k="${i.k}" ${x[i.k]?'checked':''}><div><span></span><small></small>${i.wk?`<em>이번 주 ${weekCount(cur,i.k)} / ${i.wk}</em>`:''}</div></label></li>`).join('');
+ [...$('list').children].forEach((li,j)=>{li.querySelector('span').textContent=it[j].t;li.querySelector('small').textContent=it[j].s||''});
+ const [y,m]=mon.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate();
+ $('mt').textContent=y+'년 '+m+'월';$('mn').disabled=mon>=today.slice(0,7);
+ let h=[...WD].map(w=>`<div class="hd">${w}</div>`).join('')+'<div></div>'.repeat(first.getDay());
+ for(let i=1;i<=days;i++){const d=mon+'-'+pad(i),r=ratio(d);h+=`<button data-d="${d}" data-r="${r===0?0:r<.5?1:r<1?2:3}" class="${d===cur?'sel':''}" ${d>today?'disabled':''} aria-label="${m}월 ${i}일 ${Math.round(r*100)}%">${i}</button>`}
+ $('cal').innerHTML=h;
+ $('share').checked=L.share!==false;
+}
+let tm;
+function send(d){
+ if(L.share===false||!ENDPOINT||!G.uid)return;
+ clearTimeout(tm);tm=setTimeout(()=>{const it=items(d),x=done(d);
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'check',id:G.uid,name:G.name||'',date:d,done:it.filter(i=>x[i.k]).map(i=>i.t).join(', '),n:it.filter(i=>x[i.k]).length,total:it.length})}).catch(()=>{})},2000);
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='share'){L.share=t.checked;put(LK,L);return}
+ if(t.dataset.k){(L.days[cur]=L.days[cur]||{})[t.dataset.k]=t.checked;put(LK,L);render();send(cur)}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const mv=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+ if(b.id==='prev')cur=mv(cur,-1);else if(b.id==='next')cur=mv(cur,1);
+ else if(b.id==='mp'||b.id==='mn'){const[y,m]=mon.split('-').map(Number),d=new Date(y,m-1+(b.id==='mp'?-1:1),1);mon=ymd(d).slice(0,7);render();return}
+ else if(b.dataset.d)cur=b.dataset.d;else return;
+ mon=cur.slice(0,7);render();
+});
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
