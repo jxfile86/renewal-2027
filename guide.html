@@ -65,6 +65,7 @@ thead th:nth-child(3){background:var(--g2);border-radius:10px 10px 0 0}
 thead th:nth-child(4){background:var(--g);color:#fff;border-radius:10px 10px 0 0}
 tbody th{text-align:left;font-weight:800;color:var(--g-d);width:19%;font-size:16px}
 tbody td:nth-child(2){background:#f4faf6}tbody td:nth-child(3){background:#eaf5ee}tbody td:nth-child(4){background:#dcefe3}
+td .it,td .ex{display:block;padding-left:.9em}td .it{text-indent:-.9em}td .it::before{content:"•";color:var(--g);display:inline-block;width:.9em;text-indent:0}
 .etc{margin:10px 0 0;font-size:16px;background:var(--acc2);border-radius:12px;padding:10px 14px}
 /* year flow */
 .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:8px;margin:4px 0 0}
@@ -130,7 +131,7 @@ ol.st li>span{display:block;font-size:16px;color:var(--mute);line-height:1.5}
  .key{margin-top:8px;padding:10px 16px}
  .lv{margin:4px 0 8px}.l{padding:8px 10px}.l .coins{display:none}
  .note{margin-bottom:6px}
- th,td{padding:6px 8px}
+ th,td{padding:4px 8px}
  table{font-size:16px}
  .etc{margin-top:8px;padding:8px 14px}
  ol.st li{padding-bottom:8px;margin-bottom:8px}
@@ -175,11 +176,11 @@ ol.st li>span{display:block;font-size:16px;color:var(--mute);line-height:1.5}
 <table>
 <thead><tr><th></th><th>씨앗</th><th>새싹</th><th>열매</th></tr></thead>
 <tbody>
-<tr><th>성경읽기</th><td>잠언 날짜별 읽기, 요한복음, 또는 원하는 성경 중 선택</td><td>구약 한 묶음 + 신약 한 묶음 (예: 모세오경 + 4복음서)</td><td>구약·신약·통독 횟수를 정해 읽기</td></tr>
-<tr><th>큐티</th><td>큐티 주 (&nbsp;&nbsp;&nbsp;)회</td><td>큐티 주 (&nbsp;&nbsp;&nbsp;)회</td><td>큐티 주 (&nbsp;&nbsp;&nbsp;)회</td></tr>
-<tr><th>감사/표현</th><td>감사노트 하루 (&nbsp;&nbsp;&nbsp;)개 이상<br>(&nbsp;&nbsp;&nbsp;)명 이상에게 감사 표현하기</td><td>감사노트 하루 (&nbsp;&nbsp;&nbsp;)개 이상<br>(&nbsp;&nbsp;&nbsp;)명 이상에게 감사 표현하기</td><td>감사노트 하루 (&nbsp;&nbsp;&nbsp;)개 이상<br>(&nbsp;&nbsp;&nbsp;)명 이상에게 감사 표현하기</td></tr>
-<tr><th>예배/<br class="noprint">설교 기록</th><td>26주 중 19번 이상 예배<br>설교노트 19번 이상</td><td>26주 중 23번 이상 예배<br>설교노트 23번 이상</td><td>26주 중 25번 이상 예배<br>설교노트 25번 이상</td></tr>
-<tr><th>적용/봉사</th><td>예배에 늦지 않게 오기<br>전도대상자 1명 기도</td><td>예배에 늦지 않게 오기<br>전도대상자 2명 기도</td><td>예배에 늦지 않게 오기<br>전도대상자 3명 기도</td></tr>
+<tr><th>성경읽기</th><td><span class="it">잠언 날짜별 읽기, 요한복음, 또는 원하는 성경 중 선택</span></td><td><span class="it">구약 한 묶음 + 신약 한 묶음</span><span class="ex">(예: 모세오경 + 4복음서)</span></td><td><span class="it">구약·신약·통독 횟수를 정해 읽기</span></td></tr>
+<tr><th>큐티</th><td><span class="it">큐티 주 (&nbsp;&nbsp;&nbsp;)회 이상</span></td><td><span class="it">큐티 주 (&nbsp;&nbsp;&nbsp;)회 이상</span></td><td><span class="it">큐티 주 (&nbsp;&nbsp;&nbsp;)회 이상</span></td></tr>
+<tr><th>감사/표현</th><td><span class="it">감사노트 하루 (&nbsp;&nbsp;&nbsp;)개 이상</span><span class="it">(&nbsp;&nbsp;&nbsp;)명 이상에게 감사 표현하기</span></td><td><span class="it">감사노트 하루 (&nbsp;&nbsp;&nbsp;)개 이상</span><span class="it">(&nbsp;&nbsp;&nbsp;)명 이상에게 감사 표현하기</span></td><td><span class="it">감사노트 하루 (&nbsp;&nbsp;&nbsp;)개 이상</span><span class="it">(&nbsp;&nbsp;&nbsp;)명 이상에게 감사 표현하기</span></td></tr>
+<tr><th>예배/<br class="noprint">설교 기록</th><td><span class="it">26주 중 19번 이상 예배</span><span class="it">설교노트 19번 이상</span></td><td><span class="it">26주 중 23번 이상 예배</span><span class="it">설교노트 23번 이상</span></td><td><span class="it">26주 중 25번 이상 예배</span><span class="it">설교노트 25번 이상</span></td></tr>
+<tr><th>적용/봉사</th><td><span class="it">예배에 늦지 않게 오기</span><span class="it">전도대상자 1명 기도</span></td><td><span class="it">예배에 늦지 않게 오기</span><span class="it">전도대상자 2명 기도</span></td><td><span class="it">예배에 늦지 않게 오기</span><span class="it">전도대상자 3명 기도</span></td></tr>
 </tbody>
 </table>
 <p class="etc"><b>(&nbsp;&nbsp;&nbsp;) 칸</b>은 내 분량에 맞게 숫자를 직접 정하세요. 감사 표현은 말, 선물, 카톡, 편지 등 무엇이든 좋습니다.<br><b>기타:</b> 맞는 것이 없으면 직접 적으세요. 예) 출근길에 성경 듣기 주 3회, 매주 한 사람에게 안부 전화</p>
