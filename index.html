@@ -118,12 +118,15 @@ const NT=[['4복음서','마, 막, 눅, 요'],['바울서신 13권','롬, 고전
 const LV=[['seed','씨앗','처음 시작'],['sprout','새싹','꾸준히 키우기'],['fruit','열매','나누며 자라기'],['etc','기타','직접 쓰기']];
 const AREAS=[
  {id:'bible',name:'성경읽기'},
- {id:'qt',name:'큐티와 기도',t:{seed:'주 1회 이상 큐티, 매일 기도 1분 이상',sprout:'주 3회 이상 큐티, 매일 기도 5분 이상',fruit:'주 5회 이상 큐티, 매일 기도 10분 이상'}},
- {id:'thx',name:'감사와 표현',t:{seed:'하루 감사노트 1개, 1사람 이상에게 감사 말하기',sprout:'하루 감사노트 2개, 2사람 이상에게 감사 말하기',fruit:'하루 감사노트 3개 이상, 3사람 이상에게 감사 말하기'}},
- {id:'ws',name:'예배와 설교 기록',t:{seed:'26주 중 20주 예배 참석, 주보 설교노트 10번 이상 기록',sprout:'26주 중 23주 예배 참석, 주보 설교노트 15번 이상 기록',fruit:'26주 중 25주 예배 참석, 주보 설교노트 20번 이상 기록'}},
- {id:'sv',name:'적용과 봉사',t:{seed:'주일 예배 11시 정각 도착, {P} 전도대상자 1명 품고 기도',sprout:'주일 예배 10시 45분 도착, {P} 전도대상자 2명 품고 기도',fruit:'주일 예배 10시 35분 도착, {P} 전도대상자 3명 품고 기도'}}
+ {id:'qt',name:'큐티',t:{seed:'큐티 주 {qtN}회 이상',sprout:'큐티 주 {qtN}회 이상',fruit:'큐티 주 {qtN}회 이상'}},
+ {id:'thx',name:'감사와 표현',t:{seed:'감사노트 하루 {thxN}개 이상, {thxP}명 이상에게 감사 표현하기 (말, 선물, 카톡, 편지 등)',sprout:'감사노트 하루 {thxN}개 이상, {thxP}명 이상에게 감사 표현하기 (말, 선물, 카톡, 편지 등)',fruit:'감사노트 하루 {thxN}개 이상, {thxP}명 이상에게 감사 표현하기 (말, 선물, 카톡, 편지 등)'}},
+ {id:'ws',name:'예배와 설교 기록',t:{seed:'{H} 26주 중 19번 이상 예배 참석, 설교노트 19번 이상 기록',sprout:'{H} 26주 중 23번 이상 예배 참석, 설교노트 23번 이상 기록',fruit:'{H} 26주 중 25번 이상 예배 참석, 설교노트 25번 이상 기록'}},
+ {id:'sv',name:'적용과 봉사',t:{seed:'예배에 늦지 않게 오기, {P} 전도대상자 1명 품고 기도',sprout:'예배에 늦지 않게 오기, {P} 전도대상자 2명 품고 기도',fruit:'예배에 늦지 않게 오기, {P} 전도대상자 3명 품고 기도'}}
 ];
-const PER={h1:'1~6월',h2:'7~12월'};
+const PER={h1:'1~6월',h2:'7~12월'},HN={h1:'상반기',h2:'하반기'};
+const DEF={qtN:{seed:1,sprout:3,fruit:5},thxN:{seed:1,sprout:2,fruit:3},thxP:{seed:1,sprout:2,fruit:3}};
+const val=(o,k,lv)=>(o[k]!==undefined&&o[k]!=='')?o[k]:DEF[k][lv];
+const fill=(h,a,lv,f)=>a.t[lv].replace('{P}',PER[h]).replace('{H}',HN[h]).replace(/\{(\w+)\}/g,(m,k)=>f(k));
 // 구글 시트 웹 앱 주소 (Apps Script 배포 후 붙여 넣기)
 const ENDPOINT='https://script.google.com/macros/s/AKfycbw2QcTdAxBZlD2zTgguXvBZUe9X0EVc9lu_KuOGd_8p_2MPPqXbNVPvpnqLLPRysF0/exec';
 const KEY='rnc-2027-goals';
@@ -139,7 +142,7 @@ const rad=(h,id,g,v,label,books)=>`<label class="opt"><input type="radio" name="
 function detail(h,a,lv){
  const P=PER[h];
  if(lv==='etc')return `<div class="det etcb"><label class="f" for="e-${a.id}">내 분량대로 직접 적어 주세요</label><input type="text" id="e-${a.id}" data-a="${a.id}" data-o="etc" value="${esc(A(h,a.id).o.etc)}" placeholder="예: 출근길에 성경 듣기 주 3회"></div>`;
- if(a.id!=='bible')return `<div class="det"><p>${a.t[lv].replace('{P}',P)}</p></div>`;
+ if(a.id!=='bible')return `<div class="det"><p>${fill(h,a,lv,k=>`<input type="number" min="1" inputmode="numeric" aria-label="횟수" data-a="${a.id}" data-o="${k}" value="${esc(val(A(h,a.id).o,k,lv))}">`)}</p>${/\{\w+N\}|\{thxP\}/.test(a.t[lv])?'<p class="books" style="padding:0">숫자를 눌러 내 분량에 맞게 바꿀 수 있습니다.</p>':''}</div>`;
  if(lv==='seed')return `<div class="det"><p>하나 이상 고르세요.</p>
   ${chk(h,'bible','prov','매달 잠언서를 날짜에 맞춰 읽기')}
   ${chk(h,'bible','john','요한복음 읽기',num(h,'bible','johnN','횟수')+'회')}
@@ -173,7 +176,7 @@ function line(h,a){
  const st=S[h][a.id];if(!st||!st.lv)return null;const o=st.o,P=PER[h];
  if(st.lv==='etc')return o.etc?`${a.name} (기타): ${o.etc}`:null;
  const L=LV.find(l=>l[0]===st.lv)[1];
- if(a.id!=='bible')return `${a.name} (${L}): ${a.t[st.lv].replace('{P}',P)}`;
+ if(a.id!=='bible')return `${a.name} (${L}): ${fill(h,a,st.lv,k=>val(o,k,st.lv))}`;
  let d=[];
  if(st.lv==='seed'){if(o.prov)d.push('잠언 날짜별 읽기');if(o.john)d.push(`요한복음 ${o.johnN||'_'}회`);if(o.own)d.push(`${o.ownB||'원하는 성경'} ${o.ownN||'_'}회`)}
  if(st.lv==='sprout'){if(o.ot)d.push('구약 '+o.ot);if(o.nt)d.push('신약 '+o.nt)}
