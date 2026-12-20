@@ -107,9 +107,9 @@ function items(d){
   out.push({k:'bible',t:'성경 읽기',s:s.join(', ')})}
  etc('bible','①성경읽기');
  const v=(id,k,d)=>{const x=o(id)[k];return x!==undefined&&x!==''?Number(x)||d:d};
- if(lv('qt')in N){const w=v('qt','qtN',[1,3,5][N[lv('qt')]]);out.push({k:'qt-q',t:'큐티',s:'일주일에 '+w+'번 이상',wk:w})}
+ if(lv('qt')in N){const w=N[lv('qt')]+1;out.push({k:'qt-q',t:'큐티',s:'일주일에 '+w+'번 이상',wk:w})}
  etc('qt','②큐티');
- if(lv('thx')in N){const n=N[lv('thx')]+1;out.push({k:'thx-n',t:'감사노트 '+v('thx','thxN',n)+'개 이상'});out.push({k:'thx-s',t:v('thx','thxP',n)+'명 이상에게 감사 표현하기',s:'말, 선물, 카톡, 편지 등'})}
+ if(lv('thx')in N){const n=N[lv('thx')]+1;out.push({k:'thx-n',t:'감사노트 '+n+'개 이상 기록'});out.push({k:'thx-s',t:v('thx','thxP',n)+'명에게 감사 표현하기',s:'말, 선물, 카톡, 편지 등'})}
  etc('thx','③감사와 표현');
  if(lv('ws')in N&&sun){out.push({k:'ws-a',t:'주일 예배 드리기'});out.push({k:'ws-n',t:'설교노트 기록 (주보모으기)'})}
  etc('ws','④예배와 설교 기록');
