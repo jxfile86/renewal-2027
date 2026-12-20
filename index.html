@@ -159,7 +159,7 @@ function detail(h,a,lv){
 function render(){
  const h=S.cur;
  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.dataset.h===h);
- document.getElementById('hint').textContent=h==='h1'?'상반기에는 5개 영역 중 3~5개 영역을 골라 습관을 세워 보세요.':'7월 첫 주 점검 후, 영역마다 유지하기, 한 단계 올리기, 새 영역 더하기 중에서 다시 골라 보세요.';
+ document.getElementById('hint').textContent=h==='h1'?'상반기에는 \'①성경읽기\'를 포함한 1개 영역만 골라도 충분합니다.':'7월 첫 주 점검 후, 영역마다 유지하기, 한 단계 올리기, 새 영역 더하기 중에서 다시 골라 보세요.';
  document.getElementById('areas').innerHTML=AREAS.map(a=>{
   const st=A(h,a.id),pv=h==='h2'&&S.h1[a.id]?.lv;
   return `<div class="area"><h3>${a.name}</h3>${pv?`<p class="prev">상반기: ${LV.find(l=>l[0]===pv)[1]}</p>`:''}
@@ -200,8 +200,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.lv){const st=A(S.cur,t.dataset.a);st.lv=st.lv===t.dataset.lv?null:t.dataset.lv;save();render();
   const b=document.querySelector(`button[data-a="${t.dataset.a}"][data-lv="${t.dataset.lv}"]`);b&&b.focus({preventScroll:true});return}
  if(t.id==='sb'){const ok=document.getElementById('ok');
-  const picked=AREAS.filter(x=>S.h1[x.id]&&S.h1[x.id].lv).length;
-  if(picked<3){if(S.cur!=='h1')document.getElementById('t1').click();ok.textContent='상반기에 3개 이상의 영역을 골라 주세요. (지금 '+picked+'개)';return}
+  if(!(S.h1.bible&&S.h1.bible.lv)){if(S.cur!=='h1')document.getElementById('t1').click();ok.textContent='상반기 \'①성경읽기\'에서 분량을 하나 골라 주세요.';return}
   if(!(S.name||'').trim()){ok.textContent='이름을 먼저 적어 주세요.';document.getElementById('nm').focus();return}
   if(!ENDPOINT){ok.textContent='아직 제출 주소가 연결되지 않았습니다. 교회에 알려 주세요.';return}
   const half=h=>AREAS.map(a=>line(h,a)).filter(Boolean).concat((S[h].custom||[]).filter(x=>x&&x.trim()).map(x=>'기타: '+x)).join('\n');
