@@ -121,10 +121,10 @@ const AREAS=[
  {id:'qt',name:'②큐티',t:{seed:'큐티 주 {qtN}회 이상',sprout:'큐티 주 {qtN}회 이상',fruit:'큐티 주 {qtN}회 이상'}},
  {id:'thx',name:'③감사와 표현',t:{seed:'감사노트 하루 {thxN}개 이상, {thxP}명 이상에게 감사 표현하기 (말, 선물, 카톡, 편지 등)',sprout:'감사노트 하루 {thxN}개 이상, {thxP}명 이상에게 감사 표현하기 (말, 선물, 카톡, 편지 등)',fruit:'감사노트 하루 {thxN}개 이상, {thxP}명 이상에게 감사 표현하기 (말, 선물, 카톡, 편지 등)'}},
  {id:'ws',name:'④예배와 설교 기록',t:{seed:'{H} 26주 중 19번 이상 예배 참석, 설교노트 19번 이상 기록 (주보모으기)',sprout:'{H} 26주 중 23번 이상 예배 참석, 설교노트 23번 이상 기록 (주보모으기)',fruit:'{H} 26주 중 25번 이상 예배 참석, 설교노트 25번 이상 기록 (주보모으기)'}},
- {id:'sv',name:'⑤적용과 봉사',t:{seed:'예배에 늦지 않게 오기, {P} 전도대상자 1명 품고 기도',sprout:'예배에 늦지 않게 오기, {P} 전도대상자 2명 품고 기도',fruit:'예배에 늦지 않게 오기, {P} 전도대상자 3명 품고 기도'}}
+ {id:'sv',name:'⑤적용과 봉사',t:{seed:'예배에 늦지 않게 오기, {P} 전도대상자 {svN}명 품고 기도',sprout:'예배에 늦지 않게 오기, {P} 전도대상자 {svN}명 품고 기도',fruit:'예배에 늦지 않게 오기, {P} 전도대상자 {svN}명 품고 기도'}}
 ];
 const PER={h1:'1~6월',h2:'7~12월'},HN={h1:'상반기',h2:'하반기'};
-const DEF={qtN:{seed:1,sprout:3,fruit:5},thxN:{seed:1,sprout:2,fruit:3},thxP:{seed:1,sprout:2,fruit:3}};
+const DEF={qtN:{seed:1,sprout:3,fruit:5},thxN:{seed:1,sprout:2,fruit:3},thxP:{seed:1,sprout:2,fruit:3},svN:{seed:1,sprout:2,fruit:3}};
 const val=(o,k,lv)=>(o[k]!==undefined&&o[k]!=='')?o[k]:DEF[k][lv];
 const fill=(h,a,lv,f)=>a.t[lv].replace('{P}',PER[h]).replace('{H}',HN[h]).replace(/\{(\w+)\}/g,(m,k)=>f(k));
 // 구글 시트 웹 앱 주소 (Apps Script 배포 후 붙여 넣기)
@@ -142,7 +142,7 @@ const rad=(h,id,g,v,label,books)=>`<label class="opt"><input type="radio" name="
 function detail(h,a,lv){
  const P=PER[h];
  if(lv==='etc')return `<div class="det etcb"><label class="f" for="e-${a.id}">내 분량대로 직접 적어 주세요</label><input type="text" id="e-${a.id}" data-a="${a.id}" data-o="etc" value="${esc(A(h,a.id).o.etc)}" placeholder="예: 출근길에 성경 듣기 주 3회"></div>`;
- if(a.id!=='bible')return `<div class="det"><p>${fill(h,a,lv,k=>`<input type="number" min="1" inputmode="numeric" aria-label="횟수" data-a="${a.id}" data-o="${k}" value="${esc(val(A(h,a.id).o,k,lv))}">`)}</p>${/\{\w+N\}|\{thxP\}/.test(a.t[lv])?'<p class="books" style="padding:0">숫자를 눌러 내 분량에 맞게 바꿀 수 있습니다.</p>':''}</div>`;
+ if(a.id!=='bible')return `<div class="det"><p>${fill(h,a,lv,k=>`<input type="number" min="1" inputmode="numeric" aria-label="횟수" data-a="${a.id}" data-o="${k}" value="${esc(val(A(h,a.id).o,k,lv))}">`)}</p>${/\{\w+[NP]\}/.test(a.t[lv])?'<p class="books" style="padding:0">숫자를 눌러 내 분량에 맞게 바꿀 수 있습니다.</p>':''}</div>`;
  if(lv==='seed')return `<div class="det"><p>하나 이상 고르세요.</p>
   ${chk(h,'bible','prov','매달 잠언서를 날짜에 맞춰 읽기')}
   ${chk(h,'bible','john','요한복음 읽기',num(h,'bible','johnN','횟수')+'회')}

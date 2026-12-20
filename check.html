@@ -113,7 +113,7 @@ function items(d){
  etc('thx','③감사와 표현');
  if(lv('ws')in N&&sun){out.push({k:'ws-a',t:'주일 예배 드리기'});out.push({k:'ws-n',t:'설교노트 기록 (주보모으기)'})}
  etc('ws','④예배와 설교 기록');
- if(lv('sv')in N){const i=N[lv('sv')];if(sun)out.push({k:'sv-t',t:'예배에 늦지 않게 오기'});out.push({k:'sv-p',t:'전도대상자 '+(i+1)+'명 위해 기도'})}
+ if(lv('sv')in N){const i=N[lv('sv')];if(sun)out.push({k:'sv-t',t:'예배에 늦지 않게 오기'});out.push({k:'sv-p',t:'전도대상자 '+v('sv','svN',i+1)+'명 품고 기도'})}
  etc('sv','⑤적용과 봉사');
  (H.custom||[]).forEach((c,i)=>{if(c&&c.trim())out.push({k:'c'+i,t:c,s:'나만의 목표'})});
  return out;
