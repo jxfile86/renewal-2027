@@ -67,6 +67,7 @@ h2{font:700 22px "Gowun Batang",serif;margin:26px 0 10px}
 <div class="stat"><span id="cnt"></span><span id="streak"></span></div>
 </div></header>
 <main class="w">
+<p class="mute" id="start" hidden style="margin:14px 0 0">매일 체크는 1월 4일(월)부터 시작합니다. 미리 눌러 보셔도 괜찮습니다.</p>
 <ul id="list"></ul>
 <h2>이번 달</h2>
 <div class="mnav"><button id="mp" aria-label="이전 달">‹</button><b id="mt"></b><button id="mn" aria-label="다음 달">›</button></div>
@@ -159,6 +160,7 @@ document.addEventListener('click',e=>{
  else if(b.dataset.d)cur=b.dataset.d;else return;
  mon=cur.slice(0,7);render();
 });
+if(today<'2027-01-04')$('start').hidden=false;
 render();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
